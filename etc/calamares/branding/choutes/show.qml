@@ -231,7 +231,7 @@ Item {
                 Layout.fillHeight: true
                 visible: show.detailsOpen
                 radius: Theme.radiusControl
-                color: "#0a0712"
+                color: "#000000"
                 border.color: Theme.surfaceStroke
                 ScrollView {
                     id: logView

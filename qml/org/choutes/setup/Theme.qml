@@ -35,13 +35,13 @@ QtObject {
     readonly property var illustrationNames: ["language", "keyboard", "choose", "network", "disk", "account", "summary", "install", "done", "error", "key", "privacy", "look", "usb", "apps", "desktop"]
 
     // --- colours (night) -----------------------------------------------
-    // One flat grey behind everything, the desktop's own base colour: the
-    // violet is kept for the selection and the main button.
-    readonly property color background: Tokens.bgBase
+    // Pure black behind everything (Dec 2026), the cards one step above it:
+    // the violet is kept for the selection and the main button.
+    readonly property color background: "#000000"
     readonly property color backgroundTop: background
     readonly property color backgroundBottom: background
 
-    readonly property color surface: Tokens.bgLayerSolid
+    readonly property color surface: "#0d0d0d"
     readonly property color surfaceStroke: Qt.rgba(1, 1, 1, 0.07)
     // the picture's side of a card
     readonly property color pictureSide: Qt.rgba(1, 1, 1, 0.025)
@@ -51,7 +51,7 @@ QtObject {
     readonly property color controlFillPressed: Qt.rgba(1, 1, 1, 0.04)
     readonly property color controlFillDisabled: Qt.rgba(1, 1, 1, 0.03)
     readonly property color controlStroke: Qt.rgba(1, 1, 1, 0.10)
-    readonly property color inputActive: Tokens.fillInputActive
+    readonly property color inputActive: "#0a0a0a"
 
     readonly property color accent: Tokens.accent
     readonly property color accentHover: Tokens.accentHover

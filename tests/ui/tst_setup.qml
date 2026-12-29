@@ -346,7 +346,7 @@ Item {
             const bg = createTemporaryObject(flatBackground, root)
             verify(!bg.gradient, "the background is a gradient")
             compare(bg.children.length, 0, "lights are drawn over the background")
-            compare(String(bg.color), String(Ui.Tokens.bgBase))
+            compare(String(bg.color), "#000000", "the background is not black")
         }
 
         // --- page entrance -------------------------------------------
