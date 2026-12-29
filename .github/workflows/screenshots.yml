@@ -1,0 +1,26 @@
+# Pictures of the main pages of Setup, for the black-background branch. They are a
+# download of the run.
+name: Screenshots
+
+on:
+  push:
+    branches: [black-background]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Draw the pages of Setup
+        run: docker run --rm -v "$PWD:/src:ro" -v "$PWD/out:/out" archlinux:latest bash /src/tests/ui/screenshots.sh /src /out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: setup-screenshots
+          path: out/
+          retention-days: 14
