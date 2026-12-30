@@ -18,6 +18,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Draw the pages of Setup
         run: docker run --rm -v "$PWD:/src:ro" -v "$PWD/out:/out" archlinux:latest bash /src/tests/ui/screenshots.sh /src /out
+      - name: Print the pictures into the log
+        if: always()
+        run: |
+          sudo apt-get install -y -qq imagemagick >/dev/null
+          mkdir -p small
+          for f in out/*.png; do convert "$f" -resize '1100x>' -quality 70 "small/$(basename "${f%.png}").jpg"; done
+          echo "=== PICTURES BEGIN"; tar -C small -czf - . | base64 -w0; echo; echo "=== PICTURES END"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
